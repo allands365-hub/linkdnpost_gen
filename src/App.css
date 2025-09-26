@@ -1,0 +1,239 @@
+.App {
+  text-align: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #333;
+}
+
+.App-header {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.App-header h1 {
+  margin: 0;
+  color: #0077b5;
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+.App-header p {
+  margin: 0.5rem 0 0 0;
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.App-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.generator-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+@media (max-width: 768px) {
+  .generator-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+.input-section, .output-section {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.input-section h2, .output-section h3 {
+  margin-top: 0;
+  color: #0077b5;
+  text-align: left;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.style-select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: white;
+  transition: border-color 0.3s ease;
+}
+
+.style-select:focus {
+  outline: none;
+  border-color: #0077b5;
+}
+
+.context-input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid #e1e5e9;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  resize: vertical;
+  transition: border-color 0.3s ease;
+}
+
+.context-input:focus {
+  outline: none;
+  border-color: #0077b5;
+}
+
+.button-group {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.generate-btn, .clear-btn, .copy-btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.generate-btn {
+  background: #0077b5;
+  color: white;
+  flex: 1;
+}
+
+.generate-btn:hover:not(:disabled) {
+  background: #005885;
+  transform: translateY(-2px);
+}
+
+.generate-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.clear-btn {
+  background: #6c757d;
+  color: white;
+}
+
+.clear-btn:hover {
+  background: #545b62;
+  transform: translateY(-2px);
+}
+
+.copy-btn {
+  background: #28a745;
+  color: white;
+  margin-top: 1rem;
+}
+
+.copy-btn:hover {
+  background: #218838;
+  transform: translateY(-2px);
+}
+
+.post-output {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: left;
+}
+
+.post-output pre {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  margin: 0;
+  font-family: inherit;
+  line-height: 1.6;
+  color: #333;
+}
+
+.history-section {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  text-align: left;
+}
+
+.history-section h2 {
+  color: #0077b5;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.history-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.history-item {
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 1.5rem;
+  transition: transform 0.2s ease;
+}
+
+.history-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.history-context, .history-post {
+  margin-bottom: 1rem;
+}
+
+.history-context strong, .history-post strong {
+  color: #0077b5;
+}
+
+.history-post pre {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  margin: 0.5rem 0 0 0;
+  font-family: inherit;
+  line-height: 1.6;
+  color: #333;
+}
+
+.history-date {
+  font-size: 0.9rem;
+  color: #6c757d;
+  text-align: right;
+}
+
+.App-footer {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 1rem;
+  margin-top: 3rem;
+  color: #666;
+}
+
+.App-footer p {
+  margin: 0;
+}
