@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 import './App.css';
+import StyleManager from './components/StyleManager';
 
-const API_BASE_URL = 'http://localhost:8001';
+const API_BASE_URL = 'http://localhost:8000';
 
 function App() {
   const [context, setContext] = useState('');
@@ -11,19 +12,22 @@ function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [postHistory, setPostHistory] = useState([]);
   const [userId] = useState('user_' + Math.random().toString(36).substr(2, 9));
+  const [styleProfile, setStyleProfile] = useState(null);
+  const [usePersonalStyle, setUsePersonalStyle] = useState(false);
+  const [showStyleManager, setShowStyleManager] = useState(false);
 
-  useEffect(() => {
-    fetchPostHistory();
-  }, []);
-
-  const fetchPostHistory = async () => {
+  const fetchPostHistory = useCallback(async () => {
     try {
       const response = await axios.get(`${API_BASE_URL}/posts/${userId}`);
       setPostHistory(response.data);
     } catch (error) {
       console.error('Error fetching post history:', error);
     }
-  };
+  }, [userId]);
+
+  useEffect(() => {
+    fetchPostHistory();
+  }, [fetchPostHistory]);
 
   const generatePost = async () => {
     if (!context.trim()) {
@@ -36,7 +40,8 @@ function App() {
       const response = await axios.post(`${API_BASE_URL}/generate-post`, {
         context: context,
         user_id: userId,
-        style_preference: stylePreference
+        style_preference: stylePreference,
+        use_personal_style: usePersonalStyle && !!styleProfile
       });
 
       setGeneratedPost(response.data.content);
@@ -59,6 +64,10 @@ function App() {
     setGeneratedPost('');
   };
 
+  const handleStyleProfileChange = (profile) => {
+    setStyleProfile(profile);
+  };
+
   return (
     <div className="App">
       <header className="App-header">
@@ -67,6 +76,43 @@ function App() {
       </header>
 
       <main className="App-main">
+        {/* Style Management Section */}
+        <div className="style-section">
+          <div className="style-section-header">
+            <h2>🎨 Personal Style Management</h2>
+            <p>Create and manage your personal writing style for AI-powered content generation</p>
+            <div className="style-status">
+              {styleProfile ? (
+                <div className="style-status-active">
+                  <span className="status-indicator active"></span>
+                  <span>Active Style: {styleProfile.profile_name}</span>
+                  <span className="confidence-badge">
+                    {(styleProfile.analysis_confidence * 100).toFixed(1)}% confidence
+                  </span>
+                </div>
+              ) : (
+                <div className="style-status-inactive">
+                  <span className="status-indicator inactive"></span>
+                  <span>No personal style profile</span>
+                </div>
+              )}
+            </div>
+            <button 
+              className="manage-style-btn"
+              onClick={() => setShowStyleManager(!showStyleManager)}
+            >
+              {showStyleManager ? 'Hide Style Manager' : 'Manage My Style'}
+            </button>
+          </div>
+          
+          {showStyleManager && (
+            <StyleManager 
+              userId={userId} 
+              onStyleProfileChange={handleStyleProfileChange}
+            />
+          )}
+        </div>
+
         <div className="generator-section">
           <div className="input-section">
             <h2>Create Your LinkedIn Post</h2>
@@ -78,6 +124,7 @@ function App() {
                 value={stylePreference}
                 onChange={(e) => setStylePreference(e.target.value)}
                 className="style-select"
+                disabled={usePersonalStyle}
               >
                 <option value="professional">Professional</option>
                 <option value="casual">Casual</option>
@@ -85,6 +132,24 @@ function App() {
                 <option value="inspirational">Inspirational</option>
               </select>
             </div>
+
+            {styleProfile && (
+              <div className="form-group">
+                <label className="checkbox-label">
+                  <input
+                    type="checkbox"
+                    checked={usePersonalStyle}
+                    onChange={(e) => setUsePersonalStyle(e.target.checked)}
+                  />
+                  <span className="checkbox-text">
+                    Use my personal writing style
+                    <span className="checkbox-subtext">
+                      (Overrides style selection above)
+                    </span>
+                  </span>
+                </label>
+              </div>
+            )}
 
             <div className="form-group">
               <label htmlFor="context">Context for your post:</label>
